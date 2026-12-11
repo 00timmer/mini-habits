@@ -2,7 +2,9 @@
 (function () {
   function summary() {
     try {
-      var d = data, days = [], t = new Date();
+      var d = JSON.parse(localStorage.getItem('minihabits_data') || '{}'), days = [], t = new Date();
+      if (!d.habits) return '';
+      d.records = d.records || {}; d.streaks = d.streaks || {};
       for (var i = 0; i < 14; i++) { var x = new Date(t); x.setDate(t.getDate() - i); days.push(x.toISOString().slice(0, 10)); }
       return '今天 ' + days[0] + '\n我的习惯（最近 14 天完成次数 / 当前连续天数）：\n' + d.habits.filter(function (h) { return h.isActive; }).map(function (h) {
         var n = days.filter(function (ds) { return d.records[ds] && d.records[ds][h.id] && d.records[ds][h.id].completed; }).length;
